@@ -5,7 +5,7 @@ public class Stream {
     List<Employee> employees = repository.employees();
 
     public void execute() {
-//*
+/*
         //print even employee id's
        employees.stream()
                 .map(Employee::getEmpId)
@@ -59,5 +59,78 @@ public class Stream {
                 .map(employee -> employee.getName())
                 .sorted((a,b) -> b.compareTo(a))
                 .forEach(System.out::println);
+
+        //sum of all integers in list
+        long sum = employees.stream()
+                .map(e -> e.getExperience()) // this returns Stream<Integer> which directly have no sum and average functions. so we use reduce
+                .reduce((a,b) -> a+b)
+                .orElse(0); //For optional functions above ,we can use orElse to return default value.
+        System.out.println(sum);
+
+        //Sum of integers using IntegerStream approach
+        long sum2 = employees.stream()
+                .mapToInt(e -> e.getExperience()) // this returns IntegerStream which directly has sum and average functions.
+                        .sum();
+        System.out.println("Integer Stream : " + sum);
+
+        //average of list of doubles
+        double sum1 = employees.stream()
+                .mapToDouble(e->e.getSalary())
+                        .average()
+                                .orElse(0.0);
+
+        System.out.println("Average :" + sum1);
+
+
+
+### **4. Important concept to remember**
+
+Java Streams has two types of streams:
+
+**Object Stream**
+
+`Stream<Employee>`
+
+**Primitive Streams**
+
+- `IntStream`
+- `LongStream`
+- `DoubleStream`
+
+When performing numerical operations like sum, average, min and max, prefer primitive streams.
+
+For example:
+
+| Operation | Method      |
+| --------- | ----------- |
+| Sum       | `sum()`     |
+| Average   | `average()` |
+| Maximum   | `max()`     |
+| Minimum   | `min()`     |
+| Count     | `count()`   |
+
+
+### **4. Remember these three methods**
+
+| Method          | Return type    |
+| --------------- | -------------- |
+| `map()`         | `Stream<R>`    |
+| `mapToInt()`    | `IntStream`    |
+| `mapToLong()`   | `LongStream`   |
+| `mapToDouble()` | `DoubleStream` |
+
+**One important interview point:**
+
+Java provides primitive streams to avoid unnecessary boxing and unboxing overhead when performing numerical operations.
+
+For your Java Streams practice, remember:
+
+- Transforming an object into another object → `map()`
+- Transforming an object into an int → `mapToInt()`
+- Transforming an object into a long → `mapToLong()`
+- Transforming an object into a double → `mapToDouble()`
+
+That's the key distinction!
+         */
     }
 }
