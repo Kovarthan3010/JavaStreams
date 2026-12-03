@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Stream {
@@ -131,6 +132,24 @@ For your Java Streams practice, remember:
 - Transforming an object into a double → `mapToDouble()`
 
 That's the key distinction!
-         */
+
+        //list contains any negative integer
+        System.out.println(employees.stream()
+                .anyMatch(e->e.getSalary()<0));
+
+        //check if all the strigs in list have length>5
+        System.out.println(
+                employees.stream()
+                        .allMatch(e->e.getName().length()>5)
+        );
+
+        //find the first string in a list, return null if empty
+        System.out.println(
+          employees.stream()
+                  .map(e->e.getName())
+                  .findFirst()
+                  .orElse(null)
+        );
+        */
     }
 }
