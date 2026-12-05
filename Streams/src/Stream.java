@@ -150,6 +150,33 @@ That's the key distinction!
                   .findFirst()
                   .orElse(null)
         );
+
+
+        //skip first 5 entries in the stream
+
+        //Returns a stream consisting of the remaining elements of this stream after discarding the first n elements of the stream. If this stream contains fewer than n elements then an empty stream will be returned.
+        //This is a stateful intermediate operation.
+        employees.stream()
+                .map(Employee :: getEmpId)
+                .skip(5) // to skip first n in the list
+                .forEach(System.out :: println);
+
+        //limit stream to 10 entries and collect them in list
+
+        List<Long> ids = employees.stream()
+                .map(e -> e.getEmpId())
+                .limit(10) //limit first n numbers
+                .toList();
+        ids.forEach(System.out::println);
+
+        //skip and limit can be used together
+
+        List<Long> ids = employees.stream()
+                .map(e -> e.getEmpId())
+                .skip(5) //skip first n numbers
+                .limit(10) //limit first n numbers
+                .toList();
+        ids.forEach(System.out::println);
         */
     }
 }
