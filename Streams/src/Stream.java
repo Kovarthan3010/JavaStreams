@@ -177,6 +177,23 @@ That's the key distinction!
                 .limit(10) //limit first n numbers
                 .toList();
         ids.forEach(System.out::println);
+
+
+        //remove duplicate entries
+        employees.stream()
+                .map(Employee::getRole)
+                .distinct()
+                .forEach(System.out :: println);
+
+        //concatenate two streams
+        //Stream.concat(s1,s2); -> but concat will take two parameters only
+        //Stream.of(s1,s2,s3,s4).flatMap(s->S);
+
+        //find the longest length of a stream of string
+        System.out.println(employees.stream()
+                .mapToInt(e->e.getName().length())
+                .max()
+                .orElse(0));
         */
     }
 }
